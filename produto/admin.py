@@ -16,5 +16,5 @@ class ProdutoAdmin(admin.ModelAdmin):
 
 # Register your models here.
 
-admin.site.register(Produto, ProdutoAdmin)
 admin.site.register(Variacao)
+admin.site.register(Produto, ProdutoAdmin)
