@@ -8,15 +8,18 @@ from django.http import HttpResponse #Usado para testar quando chamamos a url se
 #         return HttpResponse('nome da view')
 
 
+from . import models
 
 
 # Create your views here.
 
 #Criando nossas views usando CBV
 
-class ListaProdutos(ListView):
-    def get(self, *args, **kwargs):
-        return HttpResponse('Lista Produtos')
+class ListaProdutos(ListView): 
+    model = models.Produto
+    template_name = 'produto/lista.html'
+
+    context_object_name = 'produtos'
 
 
 

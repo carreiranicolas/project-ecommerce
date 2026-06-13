@@ -32,12 +32,14 @@
 
             {% if request.session.carrinho %}
             <li class="nav-item">
-                <a class="nav-link nav-cart-link active" href="{% url 'produto:carrinho' %}">
+                    <a class="nav-link nav-cart-link active"> 
+                {% comment %} <a class="nav-link nav-cart-link active" href="{% url 'produto:carrinho' %}"> {% endcomment %}
                     <span class="nav-cart-text mr-1">
                         Carrinho
                     </span>
                     <span class="nav-cart-count mr-1">
-                        <strong>{{ request.session.carrinho|cart_total_qtd }}x</strong>
+                        <strong>X</strong>
+                        {% comment %} <strong>{{ request.session.carrinho|cart_total_qtd }}x</strong> {% endcomment %}
                     </span>
                     <span class="nav-cart-icon mr-2">
                         <i class="fas fa-shopping-cart"></i>
@@ -48,7 +50,8 @@
 
 
         </ul>
-        <form class="form-inline my-2 my-lg-0" method="GET" action="{% url 'produto:busca' %}">
+        <form class="form-inline my-2 my-lg-0" method="GET">
+        {% comment %} <form class="form-inline my-2 my-lg-0" method="GET" action="{% url 'produto:busca' %}"> {% endcomment %}
             <input name="termo" value="{{ request.GET.termo }}" class="form-control mr-sm-2" type="search"
                 placeholder="Busca" aria-label="Busca">
             <button class="btn btn-secondary my-2 my-sm-0" type="submit">Busca</button>
