@@ -16,9 +16,9 @@
                     Conta
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="{% url 'pedido:lista' %}">Meus pedidos</a>
+                    {% comment %} <a class="dropdown-item" href="{% url 'pedido:lista' %}">Meus pedidos</a>
                     <a class="dropdown-item" href="{% url 'perfil:criar' %}">Atualizar meus dados</a>
-                    <a class="dropdown-item" href="{% url 'perfil:logout' %}">Sair</a>
+                    <a class="dropdown-item" href="{% url 'perfil:logout' %}">Sair</a> {% endcomment %}
                 </div>
             </li>
             {% else %}

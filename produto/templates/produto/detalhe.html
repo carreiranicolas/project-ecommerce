@@ -9,7 +9,7 @@
         <div class="row no-gutters">
             <div class="col-lg-12">
                 {% if produto.imagem %}
-                <img class="img-fluid" src="{{ produto.imagem.url }}">
+                    <img class="img-fluid" src="{{ produto.imagem.url }}">
                 {% endif %}
             </div>
         </div>
@@ -38,25 +38,25 @@
                     <select id="select-variacoes" name="vid" class="form-control form-control-lg">
                         {% for variacao in produto.variacao_set.all %}
 
-                        {% if variacao.preco_promocional %}
-                        <option data-preco="{{ variacao.preco|formata_preco }}"
-                            data-preco-promocional="{{ variacao.preco_promocional|formata_preco }}"
-                            value="{{ variacao.id }}">
-                            {% if variacao.nome %}
-                            {{ variacao.nome }}
+                            {% if variacao.preco_promocional %}
+                                <option data-preco="{{ variacao.preco|formata_preco }}"
+                                    data-preco-promocional="{{ variacao.preco_promocional|formata_preco }}"
+                                    value="{{ variacao.id }}">
+                                    {% if variacao.nome %}
+                                        {{ variacao.nome }}
+                                    {% else %}
+                                        {{ variacao }}
+                                    {% endif %}
+                                </option>
                             {% else %}
-                            {{ variacao }}
+                                <option data-preco="{{ variacao.preco|formata_preco }}" value="{{ variacao.id }}">
+                                    {% if variacao.nome %}
+                                        {{ variacao.nome }}
+                                    {% else %}
+                                        {{ variacao }}
+                                    {% endif %}
+                                </option>
                             {% endif %}
-                        </option>
-                        {% else %}
-                        <option data-preco="{{ variacao.preco|formata_preco }}" value="{{ variacao.id }}">
-                            {% if variacao.nome %}
-                            {{ variacao.nome }}
-                            {% else %}
-                            {{ variacao }}
-                            {% endif %}
-                        </option>
-                        {% endif %}
 
                         {% endfor %}
                     </select>

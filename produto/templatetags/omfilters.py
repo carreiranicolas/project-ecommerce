@@ -6,4 +6,4 @@ register = Library()
 
 @register.filter
 def formata_preco(valor):
-    functions.formata_preco(valor)
+    return functions.formata_preco(valor)
