@@ -16,9 +16,9 @@
                     Conta
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    {% comment %} <a class="dropdown-item" href="{% url 'pedido:lista' %}">Meus pedidos</a>
+                    <a class="dropdown-item" href="{% url 'pedido:lista' %}">Meus pedidos</a>
                     <a class="dropdown-item" href="{% url 'perfil:criar' %}">Atualizar meus dados</a>
-                    <a class="dropdown-item" href="{% url 'perfil:logout' %}">Sair</a> {% endcomment %}
+                    <a class="dropdown-item" href="{% url 'perfil:logout' %}">Sair</a> 
                 </div>
             </li>
             {% else %}
@@ -32,14 +32,13 @@
 
             {% if request.session.carrinho %}
             <li class="nav-item">
-                    <a class="nav-link nav-cart-link active"> 
-                {% comment %} <a class="nav-link nav-cart-link active" href="{% url 'produto:carrinho' %}"> {% endcomment %}
+                <a class="nav-link nav-cart-link active" href="{% url 'produto:carrinho' %}">
                     <span class="nav-cart-text mr-1">
                         Carrinho
                     </span>
                     <span class="nav-cart-count mr-1">
-                        <strong>X</strong>
-                        {% comment %} <strong>{{ request.session.carrinho|cart_total_qtd }}x</strong> {% endcomment %}
+
+                        <strong>{{ request.session.carrinho|cart_total_qtd }}x</strong>
                     </span>
                     <span class="nav-cart-icon mr-2">
                         <i class="fas fa-shopping-cart"></i>
