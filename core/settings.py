@@ -48,10 +48,13 @@ INSTALLED_APPS = [
     'perfil',
 
 
-
+    'crispy_forms',
+    'crispy_bootstrap4',
     'debug_toolbar'
     
 ]
+
+CRISPY_TEMPLATE_PACK = 'bootstrap4' # Para usar o crispy forms
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -62,7 +65,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
-
+    
     "debug_toolbar.middleware.DebugToolbarMiddleware",
 
 ]

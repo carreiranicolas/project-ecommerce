@@ -1,7 +1,5 @@
 from django.contrib import admin
-from .models import Perfil
-
-# Register your models here.
+from . import models
 
 
-admin.site.register(Perfil)
+admin.site.register(models.Perfil)

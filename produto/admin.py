@@ -1,21 +1,23 @@
 from django.contrib import admin
-from .models import Produto, Variacao
+from .forms import VariacaoObrigatoria
+from . import models
 
 
-#Irá mostrar as variações em formato de tabela
 class VariacaoInline(admin.TabularInline):
-    model = Variacao
-    extra = 1
+    model = models.Variacao
+    formset = VariacaoObrigatoria
+    min_num = 1
+    extra = 0
+    can_delete = True
 
-#Abaixo, estamos dizendo: No admin do Produto, quero editar as Variacao diretamente 
-# ali dentro.
+
 class ProdutoAdmin(admin.ModelAdmin):
-    list_display = ['nome', 'descricao_curta', 'get_preco_formatado', 'get_preco_promocional_formatado']
+    list_display = ['nome', 'descricao_curta',
+                    'get_preco_formatado', 'get_preco_promocional_formatado']
     inlines = [
         VariacaoInline
     ]
 
-# Register your models here.
 
-admin.site.register(Variacao)
-admin.site.register(Produto, ProdutoAdmin)
+admin.site.register(models.Produto, ProdutoAdmin)
+admin.site.register(models.Variacao)

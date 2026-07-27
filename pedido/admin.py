@@ -1,21 +1,17 @@
 from django.contrib import admin
-from .models import Pedido, ItemPedido
+from . import models
 
-#Fazendo o InLIne abaixo para quando visualizarmos um pedido, ja visualizarmos
-# todos seus itens
 
-class ItemPedidoInLine(admin.TabularInline):
-    model = ItemPedido
+class ItemPedidoInline(admin.TabularInline):
+    model = models.ItemPedido
     extra = 1
 
 
 class PedidoAdmin(admin.ModelAdmin):
     inlines = [
-        ItemPedidoInLine
+        ItemPedidoInline
     ]
 
 
-# Register your models here.
-
-admin.site.register(Pedido, PedidoAdmin)
-admin.site.register(ItemPedido)
+admin.site.register(models.Pedido, PedidoAdmin)
+admin.site.register(models.ItemPedido)
